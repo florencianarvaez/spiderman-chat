@@ -1,118 +1,351 @@
-# Chat con Spider-Man 🕷️
+# Chat con Personajes IA 🤖💬
 
-Single Page Application desarrollada como Proyecto Integrador 3.
+Aplicación web tipo **Single Page Application (SPA)** que permite conversar con distintos personajes utilizando Inteligencia Artificial.
 
-La aplicación permite al usuario mantener una conversación con Spider-Man utilizando Google Gemini AI.
+El usuario puede elegir entre **Spider-Man, Batman y Barbie**. Cada personaje tiene su propia personalidad, saludo, estilo visual y forma de responder.
 
-## Personaje elegido
+La aplicación utiliza **Google Gemini** para generar las respuestas y **Vercel Serverless Functions** para realizar las consultas a la API de forma segura.
 
-El personaje elegido para este proyecto es Spider-Man.
+## 🌐 Demo
 
-Spider-Man fue seleccionado por tener una personalidad fácilmente reconocible: es simpático, inteligente, sarcástico y suele utilizar el humor incluso en situaciones difíciles.
+La aplicación está desplegada en Vercel:
 
-Mediante un system prompt se define su personalidad para que las respuestas generadas por Gemini sean breves, naturales y apropiadas para una conversación de chat.
+https://spiderman-chat.vercel.app
 
-## Tecnologías utilizadas
+## ✨ Funcionalidades
 
-- HTML
-- CSS
+- Navegación SPA sin recargar completamente la página.
+- Secciones Home, Personajes y About.
+- Selección entre tres personajes:
+  - 🕷️ Spider-Man
+  - 🦇 Batman
+  - 💖 Barbie
+- Chat individual con cada personaje.
+- Personalidades diferentes mediante system prompts.
+- Respuestas generadas mediante Google Gemini.
+- Mensaje inicial personalizado para cada personaje.
+- Diseño visual diferente según el personaje seleccionado.
+- Interfaz responsive para computadora y dispositivos móviles.
+- Manejo de errores cuando la API no puede responder.
+- API key protegida mediante variables de entorno.
+- Tests automatizados con Vitest.
+- Despliegue en producción mediante Vercel.
+
+## 🛠️ Tecnologías utilizadas
+
+- HTML5
+- CSS3
 - JavaScript
 - History API
-- Fetch API
-- Google Gemini AI
+- Google Gemini API
 - Vercel Serverless Functions
 - Vitest
+- Node.js
+- Git
+- GitHub
 - Vercel
 
-## Ejecutar el proyecto localmente
-
-### 1. Instalar dependencias
-
-Después de clonar el repositorio, ejecutar:
-
-```bash
-npm install
-```
-
-### 2. Configurar variables de entorno
-
-Crear un archivo `.env` en la raíz del proyecto y agregar:
-
-```env
-GEMINI_API_KEY=tu_api_key_de_gemini
-```
-
-La API key puede obtenerse desde Google AI Studio.
-
-El archivo `.env` no debe subirse al repositorio. El proyecto incluye un archivo `.env.example` como referencia.
-
-### 3. Ejecutar el proyecto
-
-Para iniciar el entorno local de Vercel:
-
-```bash
-npx vercel dev
-```
-
-La aplicación estará disponible normalmente en:
+## 📁 Estructura del proyecto
 
 ```text
-http://localhost:3000/home
+spiderman-chat/
+│
+├── api/
+│   └── functions.js
+│
+├── docs/
+│   └── images/
+│       └── evidencias de uso de IA
+│
+├── src/
+│   ├── app.js
+│   ├── characters.js
+│   ├── chat.js
+│   ├── index.html
+│   ├── styles.css
+│   └── utils.js
+│
+├── tests/
+│   ├── app.test.js
+│   └── utils.test.js
+│
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── README.md
+└── vercel.json
 ```
 
-## Ejecutar los tests
+## 🧭 Navegación
 
-Para ejecutar los tests unitarios con Vitest:
+La aplicación utiliza **History API** para implementar navegación del lado del cliente.
+
+Las principales rutas son:
+
+```text
+/home
+/chat
+/about
+```
+
+La ruta `/chat` permite seleccionar un personaje.
+
+Una vez seleccionado, el personaje se identifica mediante un parámetro en la URL:
+
+```text
+/chat?character=spiderman
+/chat?character=batman
+/chat?character=barbie
+```
+
+Esto permite mantener una única vista de chat y modificar dinámicamente su contenido según el personaje elegido.
+
+## 🎭 Personajes
+
+Los personajes se encuentran definidos en `src/characters.js`.
+
+Cada uno contiene información propia como:
+
+- Nombre.
+- Emoji/avatar.
+- Mensaje inicial.
+- Personalidad.
+- Instrucciones utilizadas para generar las respuestas.
+
+De esta manera, la misma aplicación puede reutilizar la lógica del chat mientras cada personaje mantiene un comportamiento diferente.
+
+## 🤖 Integración con Inteligencia Artificial
+
+Las respuestas del chat son generadas mediante **Google Gemini**.
+
+El frontend envía el mensaje del usuario a una función del backend ubicada en:
+
+```text
+api/functions.js
+```
+
+Esta función se comunica con Gemini y devuelve la respuesta al frontend.
+
+La API key no se encuentra escrita directamente en el código fuente. Se utiliza la variable de entorno:
+
+```text
+GEMINI_API_KEY
+```
+
+El archivo `.env` está incluido en `.gitignore` para evitar publicar información sensible en GitHub.
+
+## 🔐 Variables de entorno
+
+Para ejecutar el proyecto es necesario disponer de una API key de Google Gemini.
+
+Crear un archivo `.env` tomando como referencia `.env.example`:
+
+```text
+GEMINI_API_KEY=tu_api_key
+```
+
+Nunca se debe subir la API key real al repositorio.
+
+En producción, `GEMINI_API_KEY` debe configurarse como variable de entorno dentro de Vercel.
+
+## 🧪 Tests
+
+El proyecto utiliza **Vitest** para realizar pruebas automatizadas.
+
+Para ejecutar los tests:
 
 ```bash
 npm test
 ```
 
-El proyecto incluye tests unitarios para validar funciones relacionadas con la creación, validación y transformación de mensajes.
+Se probaron funciones auxiliares relacionadas con:
 
-## Despliegue en Vercel
+- Creación de mensajes.
+- Validación de mensajes.
+- Procesamiento de respuestas recibidas desde la API.
+- Comportamiento básico de la aplicación.
 
-Para desplegar la aplicación en Vercel:
+Durante el desarrollo también se utilizaron los tests para detectar errores y comprobar que los cambios realizados no rompieran funcionalidades existentes.
 
-1. Subir el proyecto a un repositorio de GitHub.
-2. Iniciar sesión en Vercel.
-3. Importar el repositorio de GitHub.
-4. Configurar la variable de entorno `GEMINI_API_KEY` desde la configuración del proyecto en Vercel.
-5. Realizar el deployment.
-6. Verificar que las rutas `/home`, `/chat` y `/about` funcionen correctamente.
-7. Comprobar que la Serverless Function pueda comunicarse con Gemini en producción.
+## 🚀 Instalación y ejecución local
 
-## Uso de inteligencia artificial durante el desarrollo
+### 1. Clonar el repositorio
 
-Se utilizó inteligencia artificial como herramienta de apoyo durante el desarrollo del proyecto.
+```bash
+git clone https://github.com/florencianarvaez/spiderman-chat.git
+```
 
-La IA se utilizó principalmente para:
+### 2. Entrar al proyecto
 
-- Comprender los requisitos del proyecto y dividir el desarrollo en etapas.
-- Diseñar la estructura inicial de la SPA.
-- Implementar y revisar el routing mediante History API.
-- Comprender la integración entre el frontend, Vercel Serverless Functions y Gemini.
-- Diseñar el system prompt utilizado para definir la personalidad de Spider-Man.
-- Identificar y solucionar errores durante el desarrollo.
-- Crear y revisar tests unitarios con Vitest.
-- Mejorar la organización y documentación del proyecto.
+```bash
+cd spiderman-chat
+```
 
-### Ejemplos de prompts utilizados
+### 3. Instalar las dependencias
 
-- "¿Cómo puedo implementar routing en una SPA utilizando History API?"
-- "¿Cómo puedo conectar una aplicación JavaScript con Gemini sin exponer la API key en el frontend?"
-- "Ayúdame a crear un system prompt para que Gemini responda con la personalidad de Spider-Man."
-- "¿Cómo puedo mantener el historial de conversación y enviarlo a Gemini?"
-- "Ayúdame a crear tests unitarios con Vitest para las funciones utilitarias del proyecto."
-- "¿Cómo puedo manejar los estados de carga y error mientras espero una respuesta de la API?"
+```bash
+npm install
+```
 
-Las respuestas generadas por IA fueron revisadas y probadas durante el desarrollo. Las decisiones finales sobre la estructura del proyecto, la interfaz, el personaje, el comportamiento del chat y la implementación fueron tomadas y verificadas durante el proceso de desarrollo.
+### 4. Configurar la variable de entorno
 
-## Capturas de pantalla
+Crear un archivo `.env`:
 
-Las capturas de pantalla de la aplicación funcionando se agregarán una vez finalizado el deployment.
+```text
+GEMINI_API_KEY=tu_api_key
+```
 
-## Aplicación desplegada
+### 5. Ejecutar el proyecto
 
-La URL pública de Vercel se agregará una vez realizado el deployment.
+El proyecto puede ejecutarse utilizando Vercel CLI:
+
+```bash
+npx vercel dev
+```
+
+Después se puede abrir la dirección local indicada por la terminal en el navegador.
+
+## ☁️ Deploy
+
+El proyecto está desplegado utilizando **Vercel**.
+
+La Serverless Function y el frontend se publican juntos y la API key se configura como una variable de entorno de producción.
+
+Aplicación publicada:
+
+https://spiderman-chat.vercel.app
+
+## 🧠 Uso de Inteligencia Artificial durante el desarrollo
+
+Además de utilizar Google Gemini como parte funcional de la aplicación, durante el desarrollo utilicé ChatGPT como herramienta de apoyo.
+
+Algunos usos concretos fueron:
+
+### 1. Separación de responsabilidades
+
+ChatGPT fue utilizado como apoyo para separar parte de la lógica en funciones auxiliares dentro de `utils.js`, incluyendo funciones para:
+
+- Crear objetos de mensaje.
+- Obtener correctamente una respuesta proveniente de la API.
+- Validar que un mensaje ingresado por el usuario no esté vacío.
+
+Esto permitió organizar mejor el código y facilitar posteriormente la creación de tests.
+
+### 2. Implementación de tests
+
+Se utilizó IA como apoyo para configurar **Vitest**, crear casos de prueba y ejecutar los tests desde la terminal.
+
+Durante este proceso se detectó, por ejemplo, que `tests/app.test.js` estaba vacío y Vitest lo interpretaba como una suite de tests inválida.
+
+A partir del error mostrado por la terminal se analizó el problema, se corrigió el archivo y se volvieron a ejecutar las pruebas.
+
+### 3. Debugging
+
+ChatGPT fue utilizado para analizar mensajes de error y buscar la causa de distintos problemas encontrados durante el desarrollo.
+
+### 4. Navegación de la SPA
+
+La IA ayudó a revisar la implementación de las rutas utilizando **History API**.
+
+Durante el desarrollo se detectó un problema por el cual la opción "Personajes" dirigía nuevamente a Home.
+
+Se revisaron las rutas y enlaces y se corrigió la navegación para mantener tres secciones con responsabilidades diferentes:
+
+```text
+Home → presentación de la aplicación
+Personajes → selección del personaje
+About → información del proyecto
+```
+
+### 5. Incorporación de múltiples personajes
+
+El proyecto comenzó centrado en Spider-Man y posteriormente se amplió para permitir conversaciones con varios personajes.
+
+Con apoyo de IA se reorganizó la aplicación para reutilizar el mismo sistema de chat con:
+
+- Spider-Man.
+- Batman.
+- Barbie.
+
+Cada personaje mantiene una personalidad y una presentación diferente.
+
+### 6. Diseño e interfaz
+
+También se utilizó ChatGPT como apoyo durante distintas iteraciones de la interfaz.
+
+Se realizaron cambios en:
+
+- Pantalla de selección de personajes.
+- Chat.
+- Barra de navegación.
+- Colores y estilos específicos de cada personaje.
+- Organización de las diferentes secciones.
+
+Los cambios visuales fueron revisados directamente en el navegador y modificados de manera iterativa.
+
+### 7. Despliegue con Vercel
+
+La IA fue utilizada como guía durante el proceso de despliegue.
+
+Cuando el comando:
+
+```bash
+vercel
+```
+
+no fue reconocido en Windows, se identificó que podía utilizarse la versión instalada en el proyecto mediante:
+
+```bash
+npx vercel
+```
+
+Esto permitió continuar con el deployment sin realizar una instalación global adicional.
+
+### 8. Resolución de un error en producción
+
+Después del primer deployment, la aplicación cargaba correctamente en Vercel, pero Gemini no respondía y el chat mostraba:
+
+```text
+Ups, parece que algo salió mal. Intenta de nuevo.
+```
+
+Con ayuda de ChatGPT se analizó la diferencia entre el entorno local y producción y se identificó que `GEMINI_API_KEY` existía localmente pero todavía no estaba configurada en el entorno de producción de Vercel.
+
+Se agregó la variable de entorno de manera segura y se realizó nuevamente el deployment.
+
+Después de esta corrección, el chat comenzó a responder correctamente también en producción.
+
+## 📸 Evidencias del uso de IA
+
+Durante el desarrollo se guardaron capturas del proceso de trabajo con ChatGPT en las que se pueden observar ejemplos reales de:
+
+- Creación y explicación de funciones auxiliares.
+- Configuración y ejecución de tests.
+- Detección y resolución de errores en Vitest.
+- Corrección de la navegación SPA.
+- Evolución de la interfaz y selección de personajes.
+- Resolución de problemas con Vercel.
+- Diagnóstico del error de Gemini en producción.
+- Configuración de variables de entorno.
+
+Las capturas se encuentran disponibles en la carpeta:
+
+```text
+docs/images/
+```
+
+Estas evidencias muestran el uso de IA como herramienta de asistencia durante distintas etapas del desarrollo y debugging del proyecto.
+
+## 📱 Responsive
+
+La aplicación fue probada tanto en computadora como en teléfono móvil.
+
+La interfaz se adapta a diferentes tamaños de pantalla y permite navegar entre las secciones, seleccionar personajes y utilizar el chat desde dispositivos móviles.
+
+## 👩‍💻 Autora
+
+**Florencia Narvaez**
+
+Proyecto desarrollado como ejercicio de programación web, integración de APIs e Inteligencia Artificial.
 
