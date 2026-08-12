@@ -1,0 +1,21 @@
+{
+  "name": "spiderman-chat",
+  "version": "1.0.0",
+  "description": "SPA para chatear con Spider-Man utilizando Google Gemini AI",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "vercel": "^58.9.1",
+    "vitest": "^4.1.10"
+  }
+}
+
