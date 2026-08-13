@@ -4,6 +4,22 @@ Aplicación web tipo **Single Page Application (SPA)** que permite conversar con
 
 El usuario puede elegir entre **Spider-Man, Batman y Barbie**. Cada personaje tiene su propia personalidad, saludo, estilo visual y forma de responder.
 
+## 🎭 Personajes
+
+Aunque la consigna requiere un personaje ficticio, el proyecto fue ampliado para permitir elegir entre tres personajes diferentes:
+
+### 🕷️ Spider-Man
+Tiene una personalidad juvenil, amigable y divertida. Responde de manera cercana y utiliza referencias relacionadas con su vida como superhéroe y héroe del vecindario.
+
+### 🦇 Batman
+Mantiene una personalidad seria, reservada y estratégica. Sus respuestas son más directas y conservan el tono característico del personaje.
+
+### 💖 Barbie
+Tiene una personalidad alegre, positiva, cercana y entusiasta, utilizando un estilo de conversación más expresivo.
+
+Los personajes se encuentran definidos en `src/characters.js`. Cada uno posee su propio saludo, configuración visual y **system prompt**, permitiendo reutilizar la misma lógica del chat mientras Gemini adapta sus respuestas al personaje seleccionado.
+
+
 La aplicación utiliza **Google Gemini** para generar las respuestas y **Vercel Serverless Functions** para realizar las consultas a la API de forma segura.
 
 ## 🌐 Demo
@@ -101,19 +117,6 @@ Una vez seleccionado, el personaje se identifica mediante un parámetro en la UR
 
 Esto permite mantener una única vista de chat y modificar dinámicamente su contenido según el personaje elegido.
 
-## 🎭 Personajes
-
-Los personajes se encuentran definidos en `src/characters.js`.
-
-Cada uno contiene información propia como:
-
-- Nombre.
-- Emoji/avatar.
-- Mensaje inicial.
-- Personalidad.
-- Instrucciones utilizadas para generar las respuestas.
-
-De esta manera, la misma aplicación puede reutilizar la lógica del chat mientras cada personaje mantiene un comportamiento diferente.
 
 ## 🤖 Integración con Inteligencia Artificial
 
@@ -336,6 +339,29 @@ docs/images/
 ```
 
 Estas evidencias muestran el uso de IA como herramienta de asistencia durante distintas etapas del desarrollo y debugging del proyecto.
+
+## 🖼️ Capturas de la aplicación funcionando
+
+### Selección de personajes
+
+![Selección de personajes](docs/images/elegitupersonaje.png)
+
+### Chat con Spider-Man
+
+![Chat con Spider-Man](docs/images/chatspiderman.png)
+
+### Chat con Batman
+
+![Chat con Batman](docs/images/chatbatman.png)
+
+### Chat con Barbie
+
+![Chat con Barbie](docs/images/chatbarbie.png)
+
+### Versión móvil
+
+![Aplicación desde dispositivo móvil](docs/images/celular1.png)
+
 
 ## 📱 Responsive
 
