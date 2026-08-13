@@ -9,7 +9,8 @@ const routes = {
       <h1>Chateá con tus personajes favoritos</h1>
 
       <p>
-        Elegí un personaje y empezá una conversación impulsada por inteligencia artificial.
+        Conversá con Spider-Man, Batman o Barbie. Cada personaje tiene una
+        personalidad propia y responde mediante inteligencia artificial.
       </p>
 
       <a href="/chat" data-link class="chat-button">
@@ -27,16 +28,25 @@ const routes = {
         <a href="/chat?character=spiderman" data-link class="character-card">
           <div class="character-emoji">🕷️</div>
           <h2>Spider-Man</h2>
+          <p class="character-description">
+            Héroe joven, amigable y sarcástico.
+          </p>
         </a>
 
         <a href="/chat?character=batman" data-link class="character-card">
           <div class="character-emoji">🦇</div>
           <h2>Batman</h2>
+          <p class="character-description">
+            Serio, estratégico y reservado.
+          </p>
         </a>
 
         <a href="/chat?character=barbie" data-link class="character-card">
           <div class="character-emoji">💖</div>
           <h2>Barbie</h2>
+          <p class="character-description">
+            Alegre, optimista y entusiasta.
+          </p>
         </a>
 
       </div>
